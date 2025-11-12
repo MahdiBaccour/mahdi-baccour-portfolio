@@ -1,0 +1,166 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --background: 210 40% 98%;
+    --foreground: 224 71% 4%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 224 71% 4%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 71% 4%;
+
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 224 71% 4%;
+
+    --muted: 214 32% 91%;
+    --muted-foreground: 224 36% 27%;
+
+    --accent: 217 91% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 217 91% 60%;
+
+    --radius: 0.75rem;
+
+    /* Custom portfolio colors */
+    --gradient-start: 210 100% 98%;
+    --gradient-end: 210 74% 92%;
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --glow-primary: 59, 130, 246;
+    --glow-strength: 0.35;
+  }
+
+  :root.dark {
+    color-scheme: dark;
+    --background: 220 30% 5%;
+    --foreground: 0 0% 100%;
+
+    --card: 220 25% 8%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 220 25% 8%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 20% 12%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 220 20% 18%;
+    --muted-foreground: 220 10% 65%;
+
+    --accent: 261 83% 66%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 20% 18%;
+    --input: 220 20% 18%;
+    --ring: 217 91% 60%;
+
+    --gradient-start: 220 30% 5%;
+    --gradient-end: 217 50% 10%;
+
+    --glow-primary: 59, 130, 246;
+    --glow-strength: 0.55;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    background: radial-gradient(circle at top left, hsl(var(--gradient-start)), transparent 55%),
+      radial-gradient(circle at bottom right, hsl(var(--gradient-end)), transparent 60%),
+      hsl(var(--background));
+    min-height: 100vh;
+    transition: background 0.4s ease, color 0.3s ease;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .fade-in {
+    animation: fadeIn 0.6s ease-in forwards;
+  }
+
+  .slide-up {
+    animation: slideUp 0.6s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .glow-effect {
+    box-shadow: 0 0 30px rgba(var(--glow-primary), var(--glow-strength));
+  }
+
+  .hover-glow:hover {
+    box-shadow: 0 0 40px rgba(var(--glow-primary), calc(var(--glow-strength) + 0.2));
+    transition: var(--transition-smooth);
+  }
+
+  .section-container {
+    @apply relative overflow-hidden rounded-3xl border border-border/60 bg-card/90 backdrop-blur-xl;
+  }
+
+  .section-gradient::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 20% 20%, hsla(var(--primary), 0.15), transparent 55%),
+      radial-gradient(circle at 80% 10%, hsla(var(--accent), 0.2), transparent 45%);
+    opacity: 0.7;
+    pointer-events: none;
+    transition: opacity 0.6s ease;
+  }
+
+  .section-gradient:hover::before {
+    opacity: 1;
+  }
+}
